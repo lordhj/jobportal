@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Browse Jobs{% endblock %}
+
+{% block page_title %}Browse All Jobs{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <p class="text-muted">{{ jobs|length }} job(s) available</p>
+</div>
+
+{% if jobs %}
+<div class="row">
+    {% for job in jobs %}
+    <div class="col-md-6 mb-3">
+        <div class="job-card h-100">
+            <h5 class="job-card-title">{{ job.title }}</h5>
+            <p class="text-muted">{{ job.employer.username }}</p>
+            <div class="job-meta">
+                <span><i class="fas fa-map-marker-alt"></i> {{ job.location or 'Not specified' }}</span>
+                <span><i class="fas fa-briefcase"></i> {{ job.job_type or 'Not specified' }}</span>
+                <span><i class="fas fa-dollar-sign"></i> {{ job.salary or 'Not specified' }}</span>
+                <span><i class="fas fa-clock"></i> {{ job.created_at.strftime('%Y-%m-%d') }}</span>
+            </div>
+            <p class="mt-2">{{ job.description[:120] }}...</p>
+            <a href="{{ url_for('job_details', job_id=job.id) }}" class="btn btn-primary">View Details & Apply</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5">
+    <i class="fas fa-inbox fa-4x text-muted mb-3"></i>
+    <p class="text-muted">No jobs available at the moment. Check back later!</p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Jobseeker Dashboard{% endblock %}
+
+{% block page_title %}Jobseeker Dashboard{% endblock %}
+
+{% block content %}
+<!-- Statistics -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="stat-card bg-primary text-white">
+            <i class="fas fa-file-alt"></i>
+            <h3>{{ applications_count }}</h3>
+            <p>Total Applications</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="stat-card bg-success text-white">
+            <i class="fas fa-briefcase"></i>
+            <h3>{{ jobs|length }}</h3>
+            <p>Latest Jobs Available</p>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="mb-4">
+    <a href="{{ url_for('browse_jobs') }}" class="btn btn-primary btn-lg me-2">
+        <i class="fas fa-search"></i> Browse All Jobs
+    </a>
+    <a href="{{ url_for('my_applications') }}" class="btn btn-outline-primary btn-lg">
+        <i class="fas fa-list"></i> View My Applications
+    </a>
+</div>
+
+<!-- Latest Jobs -->
+<div class="card">
+    <div class="card-header">
+        <h5>Latest Job Openings</h5>
+    </div>
+    <div class="card-body">
+        {% if jobs %}
+        {% for job in jobs %}
+        <div class="job-card">
+            <h5 class="job-card-title">{{ job.title }}</h5>
+            <p class="text-muted">{{ job.employer.username }}</p>
+            <div class="job-meta">
+                <span><i class="fas fa-map-marker-alt"></i> {{ job.location or 'Not specified' }}</span>
+                <span><i class="fas fa-briefcase"></i> {{ job.job_type or 'Not specified' }}</span>
+                <span><i class="fas fa-dollar-sign"></i> {{ job.salary or 'Not specified' }}</span>
+            </div>
+            <p class="mt-2">{{ job.description[:150] }}...</p>
+            <a href="{{ url_for('job_details', job_id=job.id) }}" class="btn btn-sm btn-primary">View Details</a>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="text-center text-muted">No jobs available at the moment.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

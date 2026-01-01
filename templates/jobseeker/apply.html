@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Apply for {{ job.title }}{% endblock %}
+
+{% block page_title %}Apply for Job{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h4>{{ job.title }}</h4>
+                <p class="text-muted">{{ job.employer.username }}</p>
+                <div class="job-meta">
+                    <span><i class="fas fa-map-marker-alt"></i> {{ job.location or 'Not specified' }}</span>
+                    <span><i class="fas fa-briefcase"></i> {{ job.job_type or 'Not specified' }}</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h5>Application Form</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('apply_job', job_id=job.id) }}">
+                    <div class="mb-3">
+                        <label for="cover_letter" class="form-label">Cover Letter (Optional)</label>
+                        <textarea class="form-control" id="cover_letter" name="cover_letter" rows="8" 
+                                  placeholder="Tell the employer why you're a great fit for this position..."></textarea>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> 
+                        Make sure your profile is complete before applying. 
+                        <a href="{{ url_for('profile') }}">Update Profile</a>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('job_details', job_id=job.id) }}" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Submit Application</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
